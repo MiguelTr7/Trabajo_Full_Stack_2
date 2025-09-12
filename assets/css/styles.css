@@ -1,0 +1,158 @@
+/* ====== Variables rápidas ====== */
+:root {
+  --hero-img: url("https://wallpapers.com/images/hd/food-4k-1pf6px6ryqfjtnyr.jpg");
+}
+
+/* ====== Fondo general (suave) ====== */
+body.bg-body {
+  background: linear-gradient(135deg, #fff7d6 0%, #ffffff 40%, #fff1cc 100%);
+}
+
+/* ====== HERO ====== */
+.hero {
+  min-height: 72vh;
+  position: relative;
+  background-image: var(--hero-img);
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: -1;
+}
+.hero-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  animation: bounce-slow 3.2s infinite alternate;
+}
+.hero-title {
+  text-shadow: 0 3px 16px rgba(0,0,0,.35);
+}
+
+/* ====== Tarjetas destacadas ====== */
+.card-plate .card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+.card-plate .badge-estado {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+}
+
+/* ====== Animaciones ====== */
+@keyframes bounce-slow {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-14px); }
+}
+
+/* ====== Utilidades ====== */
+.shadow-soft { box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+.rounded-3xl { border-radius: 1.5rem; }
+
+/* ====== Navbar ajustes menores ====== */
+.navbar .navbar-brand span { letter-spacing: .3px; }
+
+/* ====== Footer ====== */
+footer { border-top: 1px solid rgba(255,255,255,.08); }
+
+/* ===== Fondo general suave ===== */
+body.bg-body {
+  background: radial-gradient(1200px 600px at 50% 0%,
+    #fff7d1 0%, #fffceb 30%, #ffffff 55%, #fff6cf 100%);
+}
+
+/* ===== Encabezado dorado (como la imagen) ===== */
+.page-hero-gold {
+  background: linear-gradient(180deg, #d89f05 0%, #e1ab0a 60%, #f2be2d 100%);
+  box-shadow: 0 10px 30px rgba(214,159,5,.25);
+}
+.text-shadow { text-shadow: 0 3px 12px rgba(0,0,0,.25); }
+
+/* ===== Tarjetas estilo catálogo ===== */
+.plate-card {
+  background: #fff;
+  border: 0;
+  border-radius: 1.6rem;              /* esquinas muy redondeadas */
+  box-shadow: 0 16px 36px rgba(0,0,0,.08);
+  overflow: hidden;
+}
+.plate-img {
+  width: 100%;
+  height: 220px;                      /* altura similar al mock */
+  object-fit: cover;
+  border-top-left-radius: 1.6rem;
+  border-top-right-radius: 1.6rem;
+}
+.badge-estado {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #f2c23a;                /* dorado suave */
+  color: #3b2a00;
+  font-weight: 700;
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.12);
+}
+.plate-title {
+  color: #8b5e00;                     /* marrón dorado */
+  font-weight: 800;
+  margin-bottom: .25rem;
+}
+.plate-desc { color: #6b7280; }       /* gris suave */
+.plate-footer {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.plate-price {
+  color: #8b5e00;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+.btn-plate {
+  background: #e9b41e;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  padding: .55rem 1.05rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(233,180,30,.25);
+}
+.btn-plate:hover { background: #d9a314; color: #fff; }
+
+/* Responsive tweaks: 2 columnas en desktop como en la imagen */
+@media (min-width: 992px) {
+  .col-lg-6 { display: block; }
+}
+
+/* Catalo v1  */
+/* ====== Catálogo (demo) ====== */
+.card-plate { position: relative; border: 0; box-shadow: 0 12px 28px rgba(0,0,0,.07); }
+.card-plate .card-img-top { height: 190px; object-fit: cover; }
+.card-plate .badge-estado { position: absolute; top: .75rem; right: .75rem; }
+.card-plate .plate-price { color: #8a6d00; font-weight: 700; }
+
+.cart-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  border-radius: 1rem;
+  padding: .6rem .9rem;
+  z-index: 1040;
+  background: #fff;
+}
+@media (max-width: 576px) {
+  .cart-float { right: 12px; bottom: 12px; }
+}
+
+/* Offcanvas carrito */
+.offcanvas { width: min(92vw, 420px); }
+
+/* Filtros */
+#filtrosForm .form-select, #filtrosForm .form-control { border-radius: .75rem; }
+/* fin de Catalo v1  */

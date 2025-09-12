@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/pages/Index.html">
+      <img src="/assets/img/logo.png" alt="El Comilón"
+           class="rounded-circle border border-warning-subtle"
+           style="width:40px;height:40px;object-fit:cover;" />
+      <span class="fw-bold text-warning-emphasis">El Comilón</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Alternar navegación">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse mt-2 mt-lg-0" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="/pages/catalogo.html">Platos</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pages/restaurantes.html">Convenios</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pages/pedido.html">Haz tu pedido</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pages/delivery.html">Entrega a domicilio</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pages/contacto.html">Contacto</a></li>
+
+        <li class="nav-item ms-lg-2">
+          <a id="adminBtn" class="btn btn-outline-warning fw-semibold d-none" href="/admin/admin.html">
+            Administración
+          </a>
+        </li>
+
+        <li class="nav-item ms-lg-3" id="btnLoginWrap">
+          <a id="btnLogin" class="btn btn-warning text-white fw-semibold" href="/pages/inicio-sesion.html">
+            Inicia Sesión
+          </a>
+        </li>
+
+        <li class="nav-item dropdown d-none" id="usuarioNavbar">
+          <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button" data-bs-toggle="dropdown">
+            <span id="nombreUsuario">usuario@email.com</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/pages/pedido.html">Mi carrito</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item text-danger fw-semibold" id="btnLogout">Cerrar sesión</button></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
