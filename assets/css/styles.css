@@ -156,3 +156,11 @@ body.bg-body {
 /* Filtros */
 #filtrosForm .form-select, #filtrosForm .form-control { border-radius: .75rem; }
 /* fin de Catalo v1  */
+
+/* Inicio de Contacto */
+
+.shadow-soft { box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+#contactForm .form-control { border-radius: .75rem; }
+#contactForm .btn { border-radius: .75rem; }
+
+/* Fin de Contacto */
