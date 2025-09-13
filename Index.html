@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El Comilón - Tienda Online de Comida Casera</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous" />
+
+  <!-- CSS externo único -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/img/logo.png" type="image/png" />
+</head>
+<body class="bg-body">
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="assets/img/logo.png" alt="El Comilón"
+             class="rounded-circle border border-warning-subtle"
+             style="width:40px;height:40px;object-fit:cover;" />
+        <span class="fw-bold text-warning-emphasis">El Comilón</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Alternar navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse mt-2 mt-lg-0" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="catalogo.html">Platos</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="blogs.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+
+          <li class="nav-item ms-lg-2">
+            <a id="adminBtn" class="btn btn-outline-warning fw-semibold d-none" href="admin.html">
+              Administración
+            </a>
+          </li>
+
+          <li class="nav-item ms-lg-3" id="btnLoginWrap">
+            <a id="btnLogin" class="btn btn-warning text-white fw-semibold" href="inicioSesion.html">
+              Inicia Sesión
+            </a>
+          </li>
+
+          <li class="nav-item dropdown d-none" id="usuarioNavbar">
+            <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button" data-bs-toggle="dropdown">
+              <span id="nombreUsuario">usuario@email.com</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="catalogo.html">Mi carrito</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item text-danger fw-semibold" id="btnLogout">Cerrar sesión</button></li>
+            </ul>
+          </div>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <!-- HERO SECTION -->
+    <header class="hero d-flex align-items-center text-center text-white">
+      <div class="container position-relative">
+        <img src="assets/img/logo.png"
+             alt="Logo El Comilón"
+             class="hero-logo rounded-circle border border-4 border-warning-subtle shadow-lg mb-3" />
+        <h1 class="display-4 fw-extrabold text-warning hero-title">El Comilón</h1>
+        <p class="lead mb-4">La mejor comida casera directo a tu mesa</p>
+        <div class="d-flex flex-column align-items-center gap-2">
+          <a href="#productos-destacados" class="btn btn-warning btn-lg fw-bold">
+            Haz tu pedido aquí
+          </a>
+          <a href="catalogo.html" class="link-light link-offset-2">
+            Ver el menú completo
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN PRODUCTOS DESTACADOS -->
+    <section id="productos-destacados" class="py-5 bg-white">
+      <div class="container">
+        <header class="text-center mb-4">
+          <h2 class="fw-bold">Nuestros Productos Destacados</h2>
+          <p class="text-muted">Los favoritos de nuestros clientes</p>
+        </header>
+        <div id="destacadosRow" class="row g-4"></div>
+        <p id="platosMsg" class="text-center text-muted mt-3"></p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN RESTAURANTES EN CONVENIO -->
+    <section class="py-5 bg-warning-subtle">
+      <div class="container">
+        <header class="text-center mb-4">
+          <h2 class="fw-bold">Restaurantes en Convenio</h2>
+          <p class="text-muted">Trabajamos con los mejores</p>
+        </header>
+        <div class="row g-3">
+          <article class="col-12 col-md-6 col-lg-3">
+            <div class="p-4 bg-white rounded-3 text-center fw-semibold shadow-sm">
+              <h3 class="h6 mb-0">Rosticería La Abuela</h3>
+            </div>
+          </article>
+          <article class="col-12 col-md-6 col-lg-3">
+            <div class="p-4 bg-white rounded-3 text-center fw-semibold shadow-sm">
+              <h3 class="h6 mb-0">Taquería El Toro</h3>
+            </div>
+          </article>
+          <article class="col-12 col-md-6 col-lg-3">
+            <div class="p-4 bg-white rounded-3 text-center fw-semibold shadow-sm">
+              <h3 class="h6 mb-0">Veggie Delight</h3>
+            </div>
+          </article>
+          <article class="col-12 col-md-6 col-lg-3">
+            <div class="p-4 bg-white rounded-3 text-center fw-semibold shadow-sm">
+              <h3 class="h6 mb-0">Sushi Express</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CTA PEDIDO -->
+    <section class="py-5 bg-white">
+      <div class="container text-center">
+        <header class="mb-4">
+          <h2 class="fw-bold">Haz tu Pedido</h2>
+          <p class="text-muted">Selecciona tus platos favoritos y recibe en la puerta de tu casa.</p>
+        </header>
+        <a href="catalogo.html" class="btn btn-warning btn-lg text-white fw-bold">
+          Ver menú completo
+        </a>
+      </div>
+    </section>
+
+    <!-- SECCIÓN ENTREGA A DOMICILIO -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-md-6">
+            <img class="img-fluid rounded-4 shadow border border-warning-subtle"
+                 src="https://images.pexels.com/photos/2806245/pexels-photo-2806245.jpeg"
+                 alt="Repartidor realizando entrega a domicilio" />
+          </div>
+          <article class="col-12 col-md-6">
+            <header class="mb-3">
+              <h2 class="fw-bold">Entrega a Domicilio</h2>
+            </header>
+            <p class="text-muted mb-4">
+              Llega rápido y seguro a tu hogar u oficina. Rastrea tu pedido en tiempo real.
+            </p>
+            <a href="catalogo.html" class="btn btn-warning fw-bold text-white">
+              Solicitar Delivery
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section class="py-5 bg-white">
+      <div class="container text-center">
+        <header class="mb-3">
+          <h2 class="fw-bold">Contáctanos</h2>
+        </header>
+        <p class="text-muted mb-1">¿Tienes dudas o necesitas ayuda? Escríbenos o llámanos.</p>
+        <p class="fw-semibold">Email: contacto@elcomilon.cl · Tel: +56 9 1234 5678</p>
+        <div class="d-flex justify-content-center gap-3 mt-3">
+          <a href="#" class="link-warning fw-semibold" aria-label="Seguir en Facebook">Facebook</a>
+          <a href="#" class="link-warning fw-semibold" aria-label="Seguir en Instagram">Instagram</a>
+          <a href="#" class="link-warning fw-semibold" aria-label="Seguir en Twitter">Twitter</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Información de la empresa -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="assets/img/logo.png" alt="El Comilón"
+                 class="rounded-circle border border-warning-subtle"
+                 style="width:32px;height:32px;object-fit:cover;" />
+            <h5 class="fw-bold text-warning mb-0">El Comilón</h5>
+          </div>
+          <p class="text-light small mb-3">
+            La mejor comida casera directo a tu mesa. Sabores auténticos, ingredientes frescos y entrega rápida.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-warning" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+            <a href="#" class="text-warning" aria-label="Instagram">
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+          </div>
+        </div>
+
+        <!-- Enlaces útiles -->
+        <div class="col-12 col-md-6 col-lg-2">
+          <h6 class="fw-semibold text-warning mb-3">Enlaces</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html" class="text-light text-decoration-none small">Inicio</a></li>
+            <li class="mb-2"><a href="catalogo.html" class="text-light text-decoration-none small">Platos</a></li>
+            <li class="mb-2"><a href="nosotros.html" class="text-light text-decoration-none small">Nosotros</a></li>
+            <li class="mb-2"><a href="contacto.html" class="text-light text-decoration-none small">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Servicios -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <h6 class="fw-semibold text-warning mb-3">Servicios</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><span class="text-light small">🍽️ Delivery a domicilio</span></li>
+            <li class="mb-2"><span class="text-light small">⏰ Horario: 11:00 - 22:00</span></li>
+            <li class="mb-2"><span class="text-light small">🚚 Entrega en 30-45 min</span></li>
+            <li class="mb-2"><span class="text-light small">💳 Pago efectivo y tarjeta</span></li>
+          </ul>
+        </div>
+
+        <!-- Contacto -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <h6 class="fw-semibold text-warning mb-3">Contacto</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <span class="text-light small">📧 contacto@elcomilon.cl</span>
+            </li>
+            <li class="mb-2">
+              <span class="text-light small">📞 +56 9 1234 5678</span>
+            </li>
+            <li class="mb-2">
+              <span class="text-light small">📍 Puerto Montt, Los Lagos</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Línea divisoria y copyright -->
+      <hr class="border-secondary my-4">
+      <div class="row">
+        <div class="col-12 text-center">
+          <p class="text-light small mb-0">
+            © 2024 El Comilón. Todos los derechos reservados. | 
+            <a href="#" class="text-warning text-decoration-none">Términos y Condiciones</a> | 
+            <a href="#" class="text-warning text-decoration-none">Política de Privacidad</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+  <!-- Scripts -->
+  <script src="index.js"></script>
+</body>
+</html>

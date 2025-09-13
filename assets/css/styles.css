@@ -1,37 +1,6 @@
-/* ====== Variables rápidas ====== */
-:root {
-  --hero-img: url("https://wallpapers.com/images/hd/food-4k-1pf6px6ryqfjtnyr.jpg");
-}
-
 /* ====== Fondo general (suave) ====== */
 body.bg-body {
   background: linear-gradient(135deg, #fff7d6 0%, #ffffff 40%, #fff1cc 100%);
-}
-
-/* ====== HERO ====== */
-.hero {
-  min-height: 72vh;
-  position: relative;
-  background-image: var(--hero-img);
-  background-size: cover;
-  background-position: center;
-  isolation: isolate;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,.55);
-  z-index: -1;
-}
-.hero-logo {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  animation: bounce-slow 3.2s infinite alternate;
-}
-.hero-title {
-  text-shadow: 0 3px 16px rgba(0,0,0,.35);
 }
 
 /* ====== Tarjetas destacadas ====== */
@@ -61,12 +30,6 @@ body.bg-body {
 /* ====== Footer ====== */
 footer { border-top: 1px solid rgba(255,255,255,.08); }
 
-/* ===== Fondo general suave ===== */
-body.bg-body {
-  background: radial-gradient(1200px 600px at 50% 0%,
-    #fff7d1 0%, #fffceb 30%, #ffffff 55%, #fff6cf 100%);
-}
-
 /* ===== Encabezado dorado (como la imagen) ===== */
 .page-hero-gold {
   background: linear-gradient(180deg, #d89f05 0%, #e1ab0a 60%, #f2be2d 100%);
@@ -78,13 +41,13 @@ body.bg-body {
 .plate-card {
   background: #fff;
   border: 0;
-  border-radius: 1.6rem;              /* esquinas muy redondeadas */
+  border-radius: 1.6rem;
   box-shadow: 0 16px 36px rgba(0,0,0,.08);
   overflow: hidden;
 }
 .plate-img {
   width: 100%;
-  height: 220px;                      /* altura similar al mock */
+  height: 220px;
   object-fit: cover;
   border-top-left-radius: 1.6rem;
   border-top-right-radius: 1.6rem;
@@ -93,7 +56,7 @@ body.bg-body {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: #f2c23a;                /* dorado suave */
+  background: #f2c23a;
   color: #3b2a00;
   font-weight: 700;
   padding: .35rem .7rem;
@@ -101,11 +64,11 @@ body.bg-body {
   box-shadow: 0 6px 14px rgba(0,0,0,.12);
 }
 .plate-title {
-  color: #8b5e00;                     /* marrón dorado */
+  color: #8b5e00;
   font-weight: 800;
   margin-bottom: .25rem;
 }
-.plate-desc { color: #6b7280; }       /* gris suave */
+.plate-desc { color: #6b7280; }
 .plate-footer {
   display: flex; justify-content: space-between; align-items: center;
 }
@@ -125,17 +88,25 @@ body.bg-body {
 }
 .btn-plate:hover { background: #d9a314; color: #fff; }
 
-/* Responsive tweaks: 2 columnas en desktop como en la imagen */
+/* Responsive tweaks: 2 columnas en desktop */
 @media (min-width: 992px) {
   .col-lg-6 { display: block; }
 }
 
-/* Catalo v1  */
-/* ====== Catálogo (demo) ====== */
-.card-plate { position: relative; border: 0; box-shadow: 0 12px 28px rgba(0,0,0,.07); }
-.card-plate .card-img-top { height: 190px; object-fit: cover; }
-.card-plate .badge-estado { position: absolute; top: .75rem; right: .75rem; }
-.card-plate .plate-price { color: #8a6d00; font-weight: 700; }
+/* ====== Catálogo ====== */
+.card-plate { 
+  position: relative; 
+  border: 0; 
+  box-shadow: 0 12px 28px rgba(0,0,0,.07); 
+}
+.card-plate .card-img-top { 
+  height: 190px; 
+  object-fit: cover; 
+}
+.card-plate .plate-price { 
+  color: #8a6d00; 
+  font-weight: 700; 
+}
 
 .cart-float {
   position: fixed;
@@ -154,5 +125,63 @@ body.bg-body {
 .offcanvas { width: min(92vw, 420px); }
 
 /* Filtros */
-#filtrosForm .form-select, #filtrosForm .form-control { border-radius: .75rem; }
-/* fin de Catalo v1  */
+#filtrosForm .form-select, #filtrosForm .form-control { 
+  border-radius: .75rem; 
+}
+
+/* ====== NUEVO HERO MODERNO ====== */
+.hero-modern {
+  background: linear-gradient(135deg, #fffbf0 0%, #fff8e7 100%);
+  border-bottom: 1px solid rgba(252, 176, 64, 0.1);
+}
+
+.min-vh-50 {
+  min-height: 50vh;
+}
+
+.hero-logo-new {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.hero-image-container {
+  position: relative;
+}
+
+.hero-food-img {
+  max-width: 100%;
+  height: auto;
+  border: 3px solid rgba(252, 176, 64, 0.2);
+}
+
+.floating-badge {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  z-index: 10;
+}
+
+.floating-badge .badge {
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Responsive ajustes */
+@media (max-width: 991px) {
+  .hero-modern {
+    text-align: center;
+  }
+  
+  .floating-badge {
+    position: static;
+    margin-top: 15px;
+    display: inline-block;
+  }
+}
