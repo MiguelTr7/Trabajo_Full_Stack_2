@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>El Comilón | Iniciar Sesión o Registrarse</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="icon" href="img/6980356c-632c-4914-a508-31ef9ce27319.png" type="image/png">
+  <!-- Favicon -->
+  <link rel="icon" href="/Trabajo_Full_Stack_2/assets/img/logo.png" type="image/png" />
 </head>
 
 <body class="bg-gradient-to-br from-yellow-100 via-white to-yellow-200 min-h-screen flex items-center justify-center relative">
@@ -22,7 +23,7 @@
   <div class="z-10 w-full max-w-xl mx-auto">
     <div class="bg-white rounded-3xl shadow-2xl p-10 md:p-12 relative border border-yellow-300">
       <div class="flex flex-col md:flex-row gap-8 items-center mb-6">
-        <img src="img/6980356c-632c-4914-a508-31ef9ce27319.png"
+        <img src="/Trabajo_Full_Stack_2/assets/img/logo.png"
           class="w-24 h-24 md:w-28 md:h-28 rounded-full shadow-lg border-4 border-yellow-300 bg-white object-cover transition-transform hover:scale-110 duration-300"
           alt="Logo El Comilón">
         <div class="text-center md:text-left">
@@ -65,33 +66,66 @@
 
       <!-- Registro -->
       <form id="formRegister" class="space-y-5 hidden">
+        <!-- Nombre -->
         <div class="flex flex-col gap-1">
           <label for="regName" class="font-semibold text-gray-700">Nombre completo</label>
           <input type="text" id="regName"
             class="border border-yellow-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-lg"
             placeholder="Ej. María Pérez" required>
         </div>
+
+        <!-- Correo -->
         <div class="flex flex-col gap-1">
           <label for="regEmail" class="font-semibold text-gray-700">Correo electrónico</label>
           <input type="email" id="regEmail"
             class="border border-yellow-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-lg"
             placeholder="correo@ejemplo.com" required>
         </div>
+
+        <!-- Confirmar correo -->
+        <div class="flex flex-col gap-1">
+          <label for="regEmailConfirm" class="font-semibold text-gray-700">Confirmar correo</label>
+          <input type="email" id="regEmailConfirm"
+            class="border border-yellow-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-lg"
+            placeholder="Repite tu correo" required>
+        </div>
+
+        <!-- Contraseña -->
         <div class="flex flex-col gap-1">
           <label for="regPassword" class="font-semibold text-gray-700">Contraseña</label>
           <input type="password" id="regPassword"
             class="border border-yellow-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-lg"
             required>
         </div>
+
+        <!-- Confirmar contraseña -->
         <div class="flex flex-col gap-1">
-          <label for="regRole" class="font-semibold text-gray-700">Tipo de Usuario</label>
-          <select id="regRole"
-            class="border border-yellow-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-lg">
-            <option value="cliente">Cliente</option>
-            <option value="vendedor">Vendedor</option>
-            <option value="admin">Administrador</option>
+          <label for="regPasswordConfirm" class="font-semibold text-gray-700">Confirmar contraseña</label>
+          <input type="password" id="regPasswordConfirm"
+            class="border border-yellow-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-lg"
+            required>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="flex flex-col gap-1">
+          <label for="regPhone" class="font-semibold text-gray-700">Teléfono (opcional)</label>
+          <input type="tel" id="regPhone"
+            class="border border-yellow-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-lg"
+            placeholder="+56 9 1234 5678">
+        </div>
+
+        <!-- Zona -->
+        <div class="flex flex-col gap-1">
+          <label for="regZone" class="font-semibold text-gray-700">Zona</label>
+          <select id="regZone"
+            class="border border-yellow-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500 text-lg"
+            required>
+            <option value="">Selecciona tu zona</option>
+            <option value="puerto-montt">Puerto Montt</option>
           </select>
         </div>
+
+        <!-- Botón -->
         <button type="submit"
           class="w-full bg-yellow-600 hover:bg-yellow-700 text-white font-extrabold py-3 rounded-xl text-lg tracking-wider shadow-lg transition">
           Crear cuenta
@@ -123,13 +157,9 @@
     .animate-spin-slow {
       animation: spin 16s linear infinite;
     }
-
     @keyframes spin {
-      100% {
-        transform: rotate(360deg);
-      }
+      100% { transform: rotate(360deg); }
     }
-
     .tab-btn.active {
       border-color: #f59e0b;
       background-color: #fef3c7;
@@ -138,48 +168,19 @@
   </style>
 
   <script>
-    // ========== GESTIÓN DE USUARIOS EN LOCALSTORAGE ==========
     const USUARIOS_KEY = 'elcomilonUsuarios';
     const SESION_KEY = 'elcomilonUser';
 
-    // Inicializar usuarios de prueba
     function inicializarUsuariosPrueba() {
       const usuariosExistentes = JSON.parse(localStorage.getItem(USUARIOS_KEY) || '[]');
-      
       if (usuariosExistentes.length === 0) {
         const usuariosPrueba = [
-          {
-            id: 1,
-            nombre: 'Administrador',
-            email: 'admin@duoc.cl',
-            password: 'admin123',
-            rol: 'admin',
-            fechaCreacion: new Date().toISOString()
-          },
-          {
-            id: 2,
-            nombre: 'Vendedor Prueba',
-            email: 'vendedor@duoc.cl',
-            password: 'vend123',
-            rol: 'vendedor',
-            fechaCreacion: new Date().toISOString()
-          },
-          {
-            id: 3,
-            nombre: 'Cliente Prueba',
-            email: 'cliente@gmail.com',
-            password: 'client123',
-            rol: 'cliente',
-            fechaCreacion: new Date().toISOString()
-          }
+          { id: 1, nombre: 'Administrador', email: 'admin@duoc.cl', password: 'admin123', rol: 'admin', fechaCreacion: new Date().toISOString() }
         ];
-        
         localStorage.setItem(USUARIOS_KEY, JSON.stringify(usuariosPrueba));
-        console.log('Usuarios de prueba creados:', usuariosPrueba);
       }
     }
 
-    // ========== FUNCIONES DE VALIDACIÓN ==========
     function validarEmail(email) {
       const dominiosValidos = ['@duoc.cl', '@profesor.duoc.cl', '@gmail.com'];
       return dominiosValidos.some(dominio => email.includes(dominio));
@@ -193,132 +194,57 @@
       return nombre.trim().length > 0 && nombre.length <= 100;
     }
 
-    // ========== FUNCIONES DE AUTENTICACIÓN ==========
-    function registrarUsuario(nombre, email, password, rol) {
-      // Validaciones
-      if (!validarNombre(nombre)) {
-        throw new Error('El nombre es requerido y debe tener máximo 100 caracteres');
-      }
+    function registrarUsuario(nombre, email, password, telefono, zona, rol = 'cliente') {
+      if (!validarNombre(nombre)) throw new Error('El nombre es requerido y debe tener máximo 100 caracteres');
+      if (!validarEmail(email)) throw new Error('El email debe ser de dominio @duoc.cl, @profesor.duoc.cl o @gmail.com');
+      if (!validarPassword(password)) throw new Error('La contraseña debe tener entre 4 y 10 caracteres');
+      if (!zona) throw new Error('Debes seleccionar una zona');
 
-      if (!validarEmail(email)) {
-        throw new Error('El email debe ser de dominio @duoc.cl, @profesor.duoc.cl o @gmail.com');
-      }
-
-      if (!validarPassword(password)) {
-        throw new Error('La contraseña debe tener entre 4 y 10 caracteres');
-      }
-
-      // Obtener usuarios existentes
       const usuarios = JSON.parse(localStorage.getItem(USUARIOS_KEY) || '[]');
+      if (usuarios.some(user => user.email === email)) throw new Error('Ya existe un usuario con este correo electrónico');
 
-      // Verificar si el email ya existe
-      if (usuarios.some(user => user.email === email)) {
-        throw new Error('Ya existe un usuario con este correo electrónico');
-      }
-
-      // Crear nuevo usuario
       const nuevoUsuario = {
         id: usuarios.length > 0 ? Math.max(...usuarios.map(u => u.id)) + 1 : 1,
         nombre: nombre.trim(),
         email: email.toLowerCase(),
         password: password,
-        rol: rol || 'cliente',
+        telefono: telefono || '',
+        zona: zona,
+        rol: rol,
         fechaCreacion: new Date().toISOString()
       };
 
-      // Agregar a la lista y guardar
       usuarios.push(nuevoUsuario);
       localStorage.setItem(USUARIOS_KEY, JSON.stringify(usuarios));
-
       return nuevoUsuario;
     }
 
     function iniciarSesion(email, password) {
-      console.log('Intentando iniciar sesión con:', email);
-      
-      // Validaciones
-      if (!email || !password) {
-        throw new Error('Email y contraseña son requeridos');
-      }
-      
-      if (!validarEmail(email)) {
-        console.log('Email inválido:', email);
-        throw new Error('El email debe ser de dominio @duoc.cl, @profesor.duoc.cl o @gmail.com');
-      }
+      if (!email || !password) throw new Error('Email y contraseña son requeridos');
+      if (!validarEmail(email)) throw new Error('El email debe ser válido');
+      if (!validarPassword(password)) throw new Error('La contraseña debe tener entre 4 y 10 caracteres');
 
-      if (!validarPassword(password)) {
-        console.log('Password inválido, longitud:', password.length);
-        throw new Error('La contraseña debe tener entre 4 y 10 caracteres');
-      }
-
-      // Obtener usuarios
       const usuarios = JSON.parse(localStorage.getItem(USUARIOS_KEY) || '[]');
-      console.log('Usuarios disponibles:', usuarios.length);
+      const usuario = usuarios.find(user => user.email === email.toLowerCase() && user.password === password);
+      if (!usuario) throw new Error('Credenciales incorrectas');
 
-      // Buscar usuario
-      const usuario = usuarios.find(user => {
-        console.log('Comparando:', user.email, 'con', email.toLowerCase());
-        return user.email === email.toLowerCase() && user.password === password;
-      });
-
-      if (!usuario) {
-        console.log('Usuario no encontrado o contraseña incorrecta');
-        throw new Error('Credenciales incorrectas');
-      }
-
-      console.log('Usuario encontrado:', usuario);
-
-      // Crear sesión
-      const sesion = {
-        id: usuario.id,
-        nombre: usuario.nombre,
-        email: usuario.email,
-        rol: usuario.rol,
-        fechaLogin: new Date().toISOString()
-      };
-
+      const sesion = { id: usuario.id, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol, fechaLogin: new Date().toISOString() };
       localStorage.setItem(SESION_KEY, JSON.stringify(sesion));
-      console.log('Sesión creada:', sesion);
       return sesion;
     }
 
-    function cerrarSesion() {
-      localStorage.removeItem(SESION_KEY);
-    }
-
-    function obtenerSesionActual() {
-      try {
-        return JSON.parse(localStorage.getItem(SESION_KEY));
-      } catch {
-        return null;
-      }
-    }
-
-    // ========== FUNCIONES DE UI ==========
     function mostrarError(mensaje) {
       const errorMsg = document.getElementById('errorMsg');
-      const successMsg = document.getElementById('successMsg');
-      
       errorMsg.textContent = mensaje;
       errorMsg.classList.remove('hidden');
-      successMsg.classList.add('hidden');
-      
-      setTimeout(() => {
-        errorMsg.classList.add('hidden');
-      }, 5000);
+      setTimeout(() => { errorMsg.classList.add('hidden'); }, 5000);
     }
 
     function mostrarExito(mensaje) {
-      const errorMsg = document.getElementById('errorMsg');
       const successMsg = document.getElementById('successMsg');
-      
       successMsg.textContent = mensaje;
       successMsg.classList.remove('hidden');
-      errorMsg.classList.add('hidden');
-      
-      setTimeout(() => {
-        successMsg.classList.add('hidden');
-      }, 3000);
+      setTimeout(() => { successMsg.classList.add('hidden'); }, 3000);
     }
 
     function limpiarFormularios() {
@@ -331,129 +257,54 @@
       const tabRegister = document.getElementById('tabRegister');
       const formLogin = document.getElementById('formLogin');
       const formRegister = document.getElementById('formRegister');
-
       if (mostrarLogin) {
-        tabLogin.classList.add('active');
-        tabLogin.classList.remove('border-transparent', 'bg-white', 'text-gray-700');
-        tabLogin.classList.add('border-yellow-500', 'bg-yellow-50', 'text-yellow-700');
-        
-        tabRegister.classList.remove('active');
-        tabRegister.classList.add('border-transparent', 'bg-white', 'text-gray-700');
-        tabRegister.classList.remove('border-yellow-500', 'bg-yellow-50', 'text-yellow-700');
-        
-        formLogin.classList.remove('hidden');
-        formRegister.classList.add('hidden');
+        tabLogin.classList.add('active'); formLogin.classList.remove('hidden'); formRegister.classList.add('hidden');
       } else {
-        tabRegister.classList.add('active');
-        tabRegister.classList.remove('border-transparent', 'bg-white', 'text-gray-700');
-        tabRegister.classList.add('border-yellow-500', 'bg-yellow-50', 'text-yellow-700');
-        
-        tabLogin.classList.remove('active');
-        tabLogin.classList.add('border-transparent', 'bg-white', 'text-gray-700');
-        tabLogin.classList.remove('border-yellow-500', 'bg-yellow-50', 'text-yellow-700');
-        
-        formRegister.classList.remove('hidden');
-        formLogin.classList.add('hidden');
+        tabRegister.classList.add('active'); formRegister.classList.remove('hidden'); formLogin.classList.add('hidden');
       }
-
-      // Limpiar mensajes
       document.getElementById('errorMsg').classList.add('hidden');
       document.getElementById('successMsg').classList.add('hidden');
     }
 
-    // ========== MANEJADORES DE EVENTOS ==========
     function configurarEventListeners() {
-      // Tabs
-      document.getElementById('tabLogin').addEventListener('click', () => {
-        cambiarTab(true);
-        limpiarFormularios();
-      });
+      document.getElementById('tabLogin').addEventListener('click', () => { cambiarTab(true); limpiarFormularios(); });
+      document.getElementById('tabRegister').addEventListener('click', () => { cambiarTab(false); limpiarFormularios(); });
 
-      document.getElementById('tabRegister').addEventListener('click', () => {
-        cambiarTab(false);
-        limpiarFormularios();
-      });
-
-      // Formulario de login
       document.getElementById('formLogin').addEventListener('submit', (e) => {
         e.preventDefault();
-        
         const email = document.getElementById('logEmail').value.trim();
         const password = document.getElementById('logPassword').value;
-
         try {
           const sesion = iniciarSesion(email, password);
           mostrarExito(`¡Bienvenido ${sesion.nombre}!`);
-          
-          setTimeout(() => {
-            // Redirigir según el rol
-            switch (sesion.rol) {
-              case 'admin':
-                window.location.href = 'admin.html';
-                break;
-              case 'vendedor':
-                window.location.href = 'vendedor.html';
-                break;
-              default:
-                window.location.href = 'Index.html';
-            }
-          }, 1500);
-          
-        } catch (error) {
-          mostrarError(error.message);
-        }
+          setTimeout(() => { window.location.href = 'Index.html'; }, 1500);
+        } catch (error) { mostrarError(error.message); }
       });
 
-      // Formulario de registro
       document.getElementById('formRegister').addEventListener('submit', (e) => {
         e.preventDefault();
-        
         const nombre = document.getElementById('regName').value.trim();
         const email = document.getElementById('regEmail').value.trim();
+        const emailConfirm = document.getElementById('regEmailConfirm').value.trim();
         const password = document.getElementById('regPassword').value;
-        const rol = document.getElementById('regRole').value;
+        const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+        const telefono = document.getElementById('regPhone').value.trim();
+        const zona = document.getElementById('regZone').value;
 
         try {
-          registrarUsuario(nombre, email, password, rol);
+          if (email !== emailConfirm) throw new Error('Los correos no coinciden');
+          if (password !== passwordConfirm) throw new Error('Las contraseñas no coinciden');
+          registrarUsuario(nombre, email, password, telefono, zona);
           mostrarExito('¡Usuario registrado exitosamente! Ahora puedes iniciar sesión.');
-          
-          setTimeout(() => {
-            cambiarTab(true);
-            limpiarFormularios();
-          }, 2000);
-          
-        } catch (error) {
-          mostrarError(error.message);
-        }
+          setTimeout(() => { cambiarTab(true); limpiarFormularios(); }, 2000);
+        } catch (error) { mostrarError(error.message); }
       });
     }
 
-    // ========== INICIALIZACIÓN ==========
     document.addEventListener('DOMContentLoaded', () => {
-      console.log('🚀 Iniciando sistema de autenticación...');
-      
       inicializarUsuariosPrueba();
       configurarEventListeners();
-      
-      // Verificar si ya hay sesión activa
-      const sesionActual = obtenerSesionActual();
-      if (sesionActual) {
-        console.log('Sesión activa detectada:', sesionActual);
-        // Opcional: redirigir automáticamente
-        // window.location.href = 'Index.html';
-      }
-      
-      console.log('✅ Sistema de autenticación listo');
     });
-
-    // Exponer funciones globalmente para uso en otras páginas
-    window.ElComilonAuth = {
-      obtenerSesionActual,
-      cerrarSesion,
-      registrarUsuario,
-      iniciarSesion
-    };
   </script>
 </body>
-
 </html>
